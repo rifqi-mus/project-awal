@@ -1,0 +1,56 @@
+:root {
+  --coffee-dark: #3e2723;
+  --coffee-medium: #5d4037;
+  --cream-bg: #f5efe6;
+  --cream-card: #fffaf3;
+  --amber-accent: #d97706;
+  --amber-soft: #f59e0b;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--cream-bg);
+  color: var(--coffee-dark);
+  overflow-x: hidden;
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.bg-coffee-dark {
+  background-color: var(--coffee-dark);
+}
+
+.text-coffee-dark {
+  color: var(--coffee-dark);
+}
+
+.bg-cream-card {
+  background-color: var(--cream-card);
+}
+
+.hero-coffee {
+  background: linear-gradient(135deg, rgba(62, 39, 35, 0.96) 0%, rgba(93, 64, 55, 0.92) 65%, rgba(217, 119, 6, 0.85) 100%);
+}
+
+.menu-card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.menu-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px -10px rgba(62, 39, 35, 0.22);
+}
+
+.filter-btn.active {
+  background-color: var(--coffee-dark);
+  color: #ffffff;
+  border-color: var(--coffee-dark);
+}
+
+.mode-btn.active {
+  background-color: var(--amber-accent);
+  color: #ffffff;
+  border-color: var(--amber-accent);
+}

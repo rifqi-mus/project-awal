@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kopi Senja Tuban — Katalog Menu &amp; Reservasi Meja</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/icon.svg" />
+  <link href="https://cdn.jsdelivr.net/npm/daisyui@4.12.14/dist/full.min.css" rel="stylesheet" type="text/css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body class="min-h-screen flex flex-col">
+  <!-- Navbar -->
+  <header class="sticky top-0 z-30 bg-coffee-dark text-white shadow-md">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2 min-w-0">
+        <div class="w-9 h-9 rounded-lg bg-amber-600 flex items-center justify-center shrink-0">
+          <i data-lucide="coffee" class="w-5 h-5 text-white"></i>
+        </div>
+        <div class="truncate">
+          <p class="font-bold text-base leading-tight truncate">Kopi Senja Tuban</p>
+          <p class="text-[11px] text-amber-200 leading-tight">Katalog &amp; Reservasi Meja</p>
+        </div>
+      </div>
+
+      <nav class="flex items-center gap-1.5 bg-[#2d1b18] p-1 rounded-xl" aria-label="Mode tampilan">
+        <button
+          id="btn-mode-customer"
+          type="button"
+          class="mode-btn active btn btn-xs sm:btn-sm border-none text-white bg-transparent hover:bg-amber-700/60 rounded-lg px-2.5"
+        >
+          <i data-lucide="utensils" class="w-3.5 h-3.5"></i>
+          <span>Pelanggan</span>
+        </button>
+        <button
+          id="btn-mode-admin"
+          type="button"
+          class="mode-btn btn btn-xs sm:btn-sm border-none text-amber-100 bg-transparent hover:bg-amber-700/60 rounded-lg px-2.5"
+        >
+          <i data-lucide="clipboard-list" class="w-3.5 h-3.5"></i>
+          <span>Admin</span>
+          <span id="admin-badge" class="badge badge-xs bg-amber-500 text-[#3e2723] border-none font-bold">0</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-5 space-y-6">
+    <!-- Status Koneksi Database (Ringkas) -->
+    <div id="db-status-bar" class="text-xs px-3 py-2 rounded-lg bg-amber-100 text-amber-900 flex items-center gap-2 border border-amber-200">
+      <i data-lucide="database" class="w-4 h-4 shrink-0"></i>
+      <span id="db-status-text">Memuat data katalog &amp; reservasi...</span>
+    </div>
+
+    <!-- MODE PELANGGAN -->
+    <section id="view-customer" class="space-y-6">
+      <!-- Hero Banner -->
+      <div class="hero-coffee rounded-2xl p-6 sm:p-8 text-white shadow-lg overflow-hidden">
+        <div class="max-w-xl space-y-3">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 text-amber-200 text-xs font-medium">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+            Buka Setiap Hari · 09.00 – 23.00 WIB
+          </span>
+          <h1 class="text-2xl sm:text-4xl font-extrabold leading-tight">
+            Ngopi Santai di Senja Hari, Pesan Meja Lebih Praktis.
+          </h1>
+          <p class="text-sm sm:text-base text-amber-50/90 leading-relaxed">
+            Lihat daftar menu kopi, minuman non-kopi, dan makanan favorit kami, lalu amankan meja pilihanmu langsung dari HP.
+          </p>
+          <div class="pt-2 flex flex-wrap gap-2.5">
+            <button
+              id="btn-open-reservation"
+              type="button"
+              class="btn btn-sm sm:btn-md bg-amber-600 hover:bg-amber-700 text-white border-none"
+            >
+              <i data-lucide="calendar-plus" class="w-4 h-4"></i>
+              Reservasi Meja
+            </button>
+            <a
+              href="#katalog-menu"
+              class="btn btn-sm sm:btn-md btn-outline border-amber-200 text-amber-100 hover:bg-white/15 hover:border-white"
+            >
+              <i data-lucide="book-open" class="w-4 h-4"></i>
+              Lihat Menu
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Katalog Menu & Filter -->
+      <section id="katalog-menu" class="space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-bold text-coffee-dark">Katalog Menu</h2>
+            <p class="text-sm text-[#6d4c41]">Pilih kategori favoritmu tanpa reload halaman.</p>
+          </div>
+
+          <div id="category-filters" class="flex flex-wrap gap-2" role="group" aria-label="Filter kategori menu">
+            <button type="button" data-kategori="Semua" class="filter-btn active btn btn-xs sm:btn-sm btn-outline border-[#3e2723]/30 text-[#3e2723]">
+              Semua
+            </button>
+            <button type="button" data-kategori="Kopi" class="filter-btn btn btn-xs sm:btn-sm btn-outline border-[#3e2723]/30 text-[#3e2723]">
+              Kopi
+            </button>
+            <button type="button" data-kategori="Non-Kopi" class="filter-btn btn btn-xs sm:btn-sm btn-outline border-[#3e2723]/30 text-[#3e2723]">
+              Non-Kopi
+            </button>
+            <button type="button" data-kategori="Makanan" class="filter-btn btn btn-xs sm:btn-sm btn-outline border-[#3e2723]/30 text-[#3e2723]">
+              Makanan
+            </button>
+          </div>
+        </div>
+
+        <div id="menu-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <!-- Diisi dinamis oleh app.js -->
+        </div>
+      </section>
+    </section>
+
+    <!-- MODE ADMIN / KASIR -->
+    <section id="view-admin" class="hidden space-y-4">
+      <div class="bg-cream-card rounded-2xl p-4 sm:p-6 border border-[#3e2723]/10 shadow-sm space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-bold text-coffee-dark flex items-center gap-2">
+              <i data-lucide="clipboard-check" class="w-5 h-5 text-amber-600"></i>
+              Daftar Reservasi Masuk
+            </h2>
+            <p class="text-sm text-[#6d4c41]">
+              Pantau booking meja pelanggan dan konfirmasi status reservasi secara langsung.
+            </p>
+          </div>
+          <button
+            id="btn-refresh-reservations"
+            type="button"
+            class="btn btn-sm bg-[#3e2723] hover:bg-[#5d4037] text-white border-none self-start sm:self-auto"
+          >
+            <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+            Muat Ulang
+          </button>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div class="bg-amber-50 border border-amber-200 rounded-xl p-3">
+            <p class="text-xs text-amber-800 font-medium">Menunggu</p>
+            <p id="stat-waiting" class="text-2xl font-extrabold text-amber-700">0</p>
+          </div>
+          <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3">
+            <p class="text-xs text-emerald-800 font-medium">Dikonfirmasi</p>
+            <p id="stat-confirmed" class="text-2xl font-extrabold text-emerald-700">0</p>
+          </div>
+        </div>
+
+        <div id="reservations-list" class="space-y-3">
+          <!-- Diisi dinamis oleh app.js -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-coffee-dark text-amber-100/80 text-center text-xs py-4 px-4 mt-8">
+    <p>&copy; 2026 Kopi Senja Tuban — Demo Prototipe Interaktif</p>
+  </footer>
+
+  <!-- Modal Reservasi Meja -->
+  <dialog id="reservation-modal" class="modal modal-bottom sm:modal-middle">
+    <div class="modal-box bg-cream-card text-coffee-dark border border-[#3e2723]/15 max-w-md w-full">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="font-bold text-lg flex items-center gap-2">
+          <i data-lucide="calendar-heart" class="w-5 h-5 text-amber-600"></i>
+          Form Reservasi Meja
+        </h3>
+        <button id="btn-close-modal" type="button" class="btn btn-sm btn-circle btn-ghost" aria-label="Tutup">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <form id="reservation-form" class="space-y-3" novalidate>
+        <div class="form-control">
+          <label class="label py-1" for="input-nama">
+            <span class="label-text text-coffee-dark font-medium">Nama Lengkap</span>
+          </label>
+          <input
+            id="input-nama"
+            name="nama_pelanggan"
+            type="text"
+            placeholder="Contoh: Raka Pratama"
+            class="input input-bordered w-full bg-white text-coffee-dark border-[#3e2723]/25 focus:border-amber-600"
+            required
+          />
+        </div>
+
+        <div class="form-control">
+          <label class="label py-1" for="input-wa">
+            <span class="label-text text-coffee-dark font-medium">No. WhatsApp</span>
+          </label>
+          <input
+            id="input-wa"
+            name="no_wa"
+            type="tel"
+            placeholder="Contoh: 081234567890"
+            class="input input-bordered w-full bg-white text-coffee-dark border-[#3e2723]/25 focus:border-amber-600"
+            required
+          />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="form-control">
+            <label class="label py-1" for="input-jumlah">
+              <span class="label-text text-coffee-dark font-medium">Jumlah Orang</span>
+            </label>
+            <input
+              id="input-jumlah"
+              name="jumlah_orang"
+              type="number"
+              min="1"
+              max="30"
+              value="2"
+              class="input input-bordered w-full bg-white text-coffee-dark border-[#3e2723]/25 focus:border-amber-600"
+              required
+            />
+          </div>
+
+          <div class="form-control">
+            <label class="label py-1" for="input-waktu">
+              <span class="label-text text-coffee-dark font-medium">Tanggal &amp; Jam</span>
+            </label>
+            <input
+              id="input-waktu"
+              name="waktu_reservasi"
+              type="datetime-local"
+              class="input input-bordered w-full bg-white text-coffee-dark border-[#3e2723]/25 focus:border-amber-600"
+              required
+            />
+          </div>
+        </div>
+
+        <div class="modal-action pt-2">
+          <button id="btn-cancel-modal" type="button" class="btn btn-sm btn-ghost text-[#5d4037]">
+            Batal
+          </button>
+          <button
+            id="btn-submit-reservation"
+            type="submit"
+            class="btn btn-sm bg-amber-600 hover:bg-amber-700 text-white border-none"
+          >
+            <i data-lucide="send" class="w-4 h-4"></i>
+            Kirim Reservasi
+          </button>
+        </div>
+      </form>
+    </div>
+    <form method="dialog" class="modal-backdrop">
+      <button type="submit">Tutup</button>
+    </form>
+  </dialog>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast toast-top toast-center z-50 w-full max-w-sm px-4 pointer-events-none"></div>
+
+  <!-- Scripts (urutan wajib: Lucide -> Supabase SDK -> supabase-config -> app) -->
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./supabase-config.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
