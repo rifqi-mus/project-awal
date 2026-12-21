@@ -1,7 +1,7 @@
 // Konfigurasi Supabase untuk Kopi Senja Tuban (Live Demo)
 // Ganti nilai di bawah dengan Project URL dan Anon Public Key dari Dashboard Supabase Anda.
-const SUPABASE_URL = "https://YOUR_PROJECT_REF.supabase.co";
-const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_KEY";
+const SUPABASE_URL = "https://aamaqitdoywoplmbkcyy.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_UBXwRqIf4IZieb-3ybZNvg_vKKDtjJr";
 
 const isSupabaseConfigured =
   typeof SUPABASE_URL === "string" &&
